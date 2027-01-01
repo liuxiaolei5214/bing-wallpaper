@@ -283,11 +283,11 @@ jobs:
                       print(f"⚠️ bing.ee123.net 提取失败: {e}")
 
                   if not description or not title:
-                      print("\n🔗 尝试从 dailybing.cn 提取...")
+                      print("\n🔗 尝试从 dailybing.com 提取...")
                       try:
                           from bs4 import BeautifulSoup
 
-                          detail_url = f"https://www.dailybing.cn/view/zh-cn/{enddate}.html"
+                          detail_url = f"https://dailybing.com/view/zh-cn/{enddate}.html"
                           print(f"  - URL: {detail_url}")
                           response = requests.get(detail_url, timeout=15, headers={
                               'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
@@ -356,7 +356,7 @@ jobs:
                                   subtitle = clean_title
 
                       except Exception as e:
-                          print(f"  ❌ dailybing.cn 提取失败: {e}")
+                          print(f"  ❌ dailybing.com 提取失败: {e}")
 
                   bing_url = f"https://cn.bing.com{urlbase}_UHD.jpg" if urlbase else ''
                   print(f"  - bing_url: {bing_url}")
